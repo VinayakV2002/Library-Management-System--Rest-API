@@ -192,13 +192,14 @@ Content-Type: application/json
 
 ---
 
-## 🤝 Contributing
+## 📄 License & Usage
 
-Contributions are welcome. Fork the repo, create a feature branch, and open a pull request.
+This project is a personal portfolio project. All rights reserved.
+It is shared for viewing and reference only. Contributions and pull requests are not accepted.
 
 ---
 
 ## 👤 Author
 
 **Your Name**
-GitHub: VinayakV2002(https://github.com/your-username)
+GitHub: VinayakV2002(https://github.com/VinayakV2002)
