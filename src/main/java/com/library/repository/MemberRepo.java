@@ -8,7 +8,10 @@ import com.library.entity.MemberEntity;
 
 
 @Repository
-public interface MemberRepo extends JpaRepository<MemberEntity, String> {
-
+public interface MemberRepo extends JpaRepository<MemberEntity, Long> {
+	
+	//Checks if a member already exists with given email
+	boolean existsByEmail(String email);
 }
+
 

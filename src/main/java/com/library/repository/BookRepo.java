@@ -10,9 +10,9 @@ import com.library.entity.BookEntity;
 
 
 @Repository
-public interface BookRepo extends JpaRepository<BookEntity, String> {
+public interface BookRepo extends JpaRepository<BookEntity, Long> {
 	
-	List<BookEntity> findByBorrowedByMid(String mid);
+	List<BookEntity> findByBorrowedByMid(Long mid);
 
 }
 

@@ -32,12 +32,12 @@ public class BookServiceImpl implements BookService {
     }
 
     @Override
-    public BookEntity getbookById(String bid) {
+    public BookEntity getbookById(Long bid) {
         return bookRepo.findById(bid).orElse(null);
     }
 
     @Override
-    public BookEntity updateBook(String bid, BookEntity book) {
+    public BookEntity updateBook(Long bid, BookEntity book) {
 
     	BookEntity existingBook = bookRepo.findById(bid).orElse(null);
 
@@ -55,7 +55,7 @@ public class BookServiceImpl implements BookService {
     }
 
     @Override
-    public String deleteBook(String bid) {
+    public String deleteBook(Long bid) {
     	
     	//Find the book by Id
         BookEntity book=bookRepo.findById(bid).orElse(null);
@@ -82,7 +82,7 @@ public class BookServiceImpl implements BookService {
     }
     
     @Override
-    public String borrowBook(String bookId, String memberId)
+    public String borrowBook(Long bookId, Long memberId)
     {
     	BookEntity book=bookRepo.findById(bookId).orElse(null);
     	
@@ -112,7 +112,7 @@ public class BookServiceImpl implements BookService {
     
     
     @Override
-    public String returnBook(String bookId)
+    public String returnBook(Long bookId)
     {
     	BookEntity book=bookRepo.findById(bookId).orElse(null);
     	
@@ -130,7 +130,7 @@ public class BookServiceImpl implements BookService {
     
     
     @Override
-    public List<BookEntity> getBooksBorrowedByMember(String memberId)
+    public List<BookEntity> getBooksBorrowedByMember(Long memberId)
     {
     	MemberEntity member=memberRepo.findById(memberId).orElse(null);
     	
@@ -142,4 +142,5 @@ public class BookServiceImpl implements BookService {
     	return bookRepo.findByBorrowedByMid(memberId);
     }
 }
+
 

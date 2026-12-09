@@ -76,7 +76,7 @@ cd <your-repo-name>
 ### 2. Create the database
 
 ```sql
-CREATE DATABASE library_db;
+CREATE DATABASE librarydb;
 ```
 
 ### 3. Configure `application.properties`

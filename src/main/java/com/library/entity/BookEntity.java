@@ -1,36 +1,44 @@
 package com.library.entity;
 
 import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
+import jakarta.validation.constraints.NotBlank;
 
 @Entity
 @Table(name = "books")
 public class BookEntity {
 
     @Id
-    private String bid;
+    @GeneratedValue(strategy=GenerationType.IDENTITY)
+    private Long bid;
 
+    //Title cannot be null or Empty
+    @NotBlank(message="Book title is required")
     private String btitle;
     private String author;
     private String isbn;
-    private boolean available;
+    private boolean available=true;
 
     @ManyToOne
     @JoinColumn(name="member_id")
     private MemberEntity borrowedBy;
     
 
+    //Constructor
     public BookEntity() {
     }
 
-    public String getBid() {
+    //Getters and Setters
+    public Long getBid() {
         return bid;
     }
 
-    public void setBid(String bid) {
+    public void setBid(Long bid) {
         this.bid = bid;
     }
 

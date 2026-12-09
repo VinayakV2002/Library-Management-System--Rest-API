@@ -8,6 +8,8 @@ import org.springframework.web.bind.annotation.*;
 import com.library.entity.BookEntity;
 import com.library.service.BookService;
 
+import jakarta.validation.Valid;
+
 @RestController
 @RequestMapping("/api/books")
 public class BookController {
@@ -16,7 +18,7 @@ public class BookController {
 	private BookService bookService;
 	
 	@PostMapping
-	public BookEntity addBook(@RequestBody BookEntity book) 
+	public BookEntity addBook(@Valid @RequestBody BookEntity book) 
 	{
 		return bookService.saveBook(book);//calling methods in bookService interface
 	}
@@ -28,34 +30,34 @@ public class BookController {
 	}
 	
 	@GetMapping("/{id}")
-	public BookEntity getBookById(@PathVariable String id)
+	public BookEntity getBookById(@PathVariable Long id)
 	{
 		return bookService.getbookById(id);
 	}
 	
 	@PutMapping("/{id}")
-	public BookEntity updateBook(@PathVariable String id,
-			@RequestBody BookEntity book)
+	public BookEntity updateBook(@PathVariable Long id,
+			@Valid @RequestBody BookEntity book)
 	{
 		return bookService.updateBook(id, book);
 	}
 	
 	@DeleteMapping("/{id}")
-	public String deleteBook(@PathVariable String id)
+	public String deleteBook(@PathVariable Long id)
 	{
 		return bookService.deleteBook(id);
 	}
 	
 	@PutMapping("/{bookId}/borrow/{memberId}")
 	public String borrowBook(
-			@PathVariable String bookId,
-			@PathVariable String memberId)
+			@PathVariable Long bookId,
+			@PathVariable Long memberId)
 	{
 		return bookService.borrowBook(bookId,memberId);
 	}
 	
 	@PutMapping("/{bookId}/return")
-	public String returnBook(@PathVariable String bookId)
+	public String returnBook(@PathVariable Long bookId)
 	{
 		return bookService.returnBook(bookId);
 	}

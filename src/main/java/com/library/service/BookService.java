@@ -10,15 +10,15 @@ public interface BookService {
 
     List<BookEntity> getAllBooks();
 
-    BookEntity getbookById(String bid);
+    BookEntity getbookById(Long bid);
 
-    BookEntity updateBook(String bid, BookEntity book);
+    BookEntity updateBook(Long bid, BookEntity book);
 
-    String deleteBook(String bid);
+    String deleteBook(Long bid);
     
-    String borrowBook(String bookId, String memberId);
+    String borrowBook(Long bookId, Long memberId);
     
-    String returnBook(String bookId);
+    String returnBook(Long bookId);
     
-    List<BookEntity> getBooksBorrowedByMember(String memberId);
+    List<BookEntity> getBooksBorrowedByMember(Long memberId);
 }

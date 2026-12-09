@@ -17,6 +17,14 @@ public class MemberServiceImpl implements MemberService {
 	@Override
 	public MemberEntity saveMember(MemberEntity member)
 	{
+		//Check if an email already exists in the Database
+		if(memberRepo.existsByEmail(member.getEmail()))
+		{
+			//Returning null when duplicate email is found
+			return null;
+		}
+		
+		//Save member if email is unique
 		return memberRepo.save(member);
 	}
 	
@@ -27,13 +35,13 @@ public class MemberServiceImpl implements MemberService {
 	}
 	
 	@Override
-	public MemberEntity getMemberById(String mid)
+	public MemberEntity getMemberById(Long mid)
 	{
 		return memberRepo.findById(mid).orElse(null);
 	}
 	
 	@Override
-	public MemberEntity updateMember(String mid, MemberEntity member)
+	public MemberEntity updateMember(Long mid, MemberEntity member)
 	{
 		MemberEntity existingMember=memberRepo.findById(mid).orElse(null);
 		
@@ -51,7 +59,7 @@ public class MemberServiceImpl implements MemberService {
 	}
 	
 	@Override
-	public void deleteMember(String mid)
+	public void deleteMember(Long mid)
 	{
 		memberRepo.deleteById(mid);
 	}

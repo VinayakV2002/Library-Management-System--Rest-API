@@ -10,12 +10,13 @@ public interface MemberService {
 
     List<MemberEntity> getAllMembers();
 
-    MemberEntity getMemberById(String mid);
+    MemberEntity getMemberById(Long mid);
 
-    MemberEntity updateMember(String mid, MemberEntity member);
+    MemberEntity updateMember(Long mid, MemberEntity member);
 
-    void deleteMember(String mid);
+    void deleteMember(Long mid);
 }
+
 
 
 
